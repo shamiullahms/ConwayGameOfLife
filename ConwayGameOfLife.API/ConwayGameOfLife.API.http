@@ -1,0 +1,28 @@
+@ConwayGameOfLife.API_HostAddress = http://localhost:5232
+
+### Upload a new board (blinker)
+POST {{host}}/api/GameOfLife
+Content-Type: application/json
+
+{
+  "state": [
+    [0,0,0],
+    [1,1,1],
+    [0,0,0]
+  ]
+}
+
+### Get current board by id
+# Replace {{id}} after running POST above and copying from response
+@id = 00000000-0000-0000-0000-000000000000
+
+GET {{host}}/api/GameOfLife/{{id}}
+
+### Get next state
+PUT {{host}}/api/GameOfLife/{{id}}/next
+
+### Advance 10 steps
+PUT {{host}}/api/GameOfLife/{{id}}/advance/10
+
+### Get final state with maxAttempts
+PUT {{host}}/api/GameOfLife/{{id}}/final?maxAttempts=1000
